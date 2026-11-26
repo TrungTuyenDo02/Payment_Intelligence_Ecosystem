@@ -3,6 +3,15 @@
 > Dành cho người tiếp tục dự án từ ngày 2026-11-05. Đọc file này trước, sau đó đọc [`README.md`](README.md) và [tổng quan đề tài](docs/product/project-overview.md).
 > Chủ dự án: Đỗ Trung Tuyến (@TrungTuyenDo02).
 
+## 0000. Cập nhật 2026-11-26: hai notebook Kaggle (đọc trước)
+
+- Nhánh `stage-g/g12-kaggle-notebooks` (tách từ `stage-g/g11-ui`), commit trên máy, chưa push.
+- `projects/fraud-risk/notebooks/`: hai notebook cho người mới học (cách chạy ở `README.md` trong thư mục); `make kaggle-bundle` tạo gói code để tải lên Kaggle.
+- Chỉ dùng train + validation; không mở test. Test mới `test_kaggle_notebooks.py` chặn code đọc test hoặc sổ test-một-lần.
+- Kiểm chứng trên máy: chạy hết ô code của cả hai notebook, khớp PR-AUC validation đã công bố (luật 0,089; LR 0,245; GBM 0,497) và số cảnh báo của `pol-af5df43efe54`; `make lint` pass; `make test` 470 pass, 8 skip.
+- Chưa làm: chạy thật trên Kaggle (phiên bản thư viện khác, phần hiển thị IPython chưa thử).
+- Chờ chủ dự án: (a) bỏ qua E402/E501/N816 cho `*.ipynb` trong `pyproject.toml`; (b) biến thể `random_split` của thí nghiệm rò rỉ xáo toàn bộ dữ liệu nên dòng và nhãn giai đoạn test lọt vào train/validation của biến thể đó (test không được chấm; đã ghi rõ trong Notebook 1); (c) việc này ngoài danh sách G00–G11 và không có đặc tả riêng.
+
 ## 000. Cập nhật 2026-11-12: G08, `make demo`, G09 (đọc trước)
 
 | Việc | Nhánh, commit | Kiểm chứng |
