@@ -52,3 +52,7 @@ extend-exclude = ["datasets/raw", "artifacts"]
 select = ["E", "F", "W", "I", "B", "UP", "N", "SIM"]
 # Allow the ML convention of upper-case `X` for feature matrices.
 ignore = ["N803", "N806"]
+
+[tool.ruff.lint.per-file-ignores]
+# Teaching notebooks: long Vietnamese strings, imports after the sys.path set-up cell, names like gbm_noC.
+"**/*.ipynb" = ["E402", "E501", "N816"]
