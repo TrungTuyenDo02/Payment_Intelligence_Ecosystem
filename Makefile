@@ -37,7 +37,7 @@ endif
 export PYTHONPATH := shared/dataset-management$(SEP)shared/synthetic-generator$(SEP)shared/dashboard$(SEP)projects/fraud-risk$(SEP)projects/payment-reliability
 
 
-.PHONY: help setup hooks lint test up down eda baseline baseline-final report leakage gbm gbm-final simulate db-init ingest kpi detect tune detect-plot detect-report dashboard calibration policy stability score-model score demo bundle verify-demo slides-figures slides weekly
+.PHONY: help setup hooks lint test up down eda baseline baseline-final report leakage gbm gbm-final simulate db-init ingest kpi detect tune detect-plot detect-report dashboard calibration policy stability score-model score demo bundle verify-demo slides-figures slides weekly kaggle-bundle
 
 help:
 	@echo "Targets: setup hooks lint test up down eda baseline baseline-final report leakage gbm gbm-final simulate db-init ingest kpi detect tune detect-plot detect-report dashboard calibration policy stability score-model score demo bundle verify-demo"
@@ -176,3 +176,7 @@ verify-demo:
 bundle:
 	$(if $(RUN_DIR),,$(error RUN_DIR=<run folder> is required))
 	$(RUN) python scripts/bundle_results.py $(RUN_DIR) $(if $(OWNER_TEST),--owner-test,)
+
+# Code-only zip for the Kaggle notebooks (projects/fraud-risk/notebooks). No dataset, no test results.
+kaggle-bundle:
+	$(RUN) python projects/fraud-risk/kaggle/build_code_bundle.py
