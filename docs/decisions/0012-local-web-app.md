@@ -1,6 +1,6 @@
 # ADR 0012: Giao diện web cục bộ `make app` cho cả hai sản phẩm
 
-- **Trạng thái:** Proposed (chờ chủ dự án duyệt)
+- **Trạng thái:** Accepted (chủ dự án duyệt trong chat ngày 2026-12-02)
 - **Phạm vi:** `shared/dashboard/dashboard/app.py`, `app.js`, `app.css`; target `make app`
 
 ## Bối cảnh
