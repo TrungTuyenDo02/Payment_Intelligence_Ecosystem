@@ -3,6 +3,14 @@
 > Dành cho người tiếp tục dự án từ ngày 2026-11-05. Đọc file này trước, sau đó đọc [`README.md`](README.md) và [tổng quan đề tài](docs/product/project-overview.md).
 > Chủ dự án: Đỗ Trung Tuyến (@TrungTuyenDo02).
 
+## 00000. Cập nhật 2026-12-02: giao diện web `make app` (đọc trước)
+
+- Nhánh `stage-g/g13-web-app` (tách từ `stage-g/g12-kaggle-notebooks`), commit trên máy, chưa push.
+- `make app` mở `http://127.0.0.1:8765/`: chạy Product 01 và Product 02 từ đầu đến cuối bằng nút bấm, chấm CSV tải lên, chọn ngân sách duyệt 0,5/1/2/5% mỗi ngày, thẻ ngân sách trên V3 theo `ProductCD` (thăm dò). [ADR 0012](docs/decisions/0012-local-web-app.md) **Proposed**, chờ chủ dự án duyệt.
+- Kiểm chứng trên máy này (PostgreSQL bật): chạy cả hai sản phẩm qua app; `check_demo.py` khớp số công bố; CSV sạch có lệch huấn luyện–chấm điểm 0 trên 300 dòng; CSV có `isFraud` hoặc dòng sau `TransactionDT` 12192842 bị từ chối; `make lint` pass, `make test` 485 pass, 1 skip.
+- Nguồn: notebook Kaggle `IEEE_CIS_Fraud_Tuyendt28.ipynb` của chủ dự án cho thấy nhóm W bị bỏ sót ở ngân sách top 2%. App đo lại điều này bằng mô hình của repo trên V3: ở 2%/ngày, W chiếm 51% số vụ gian lận nhưng recall 0,08 (toàn bộ 0,32).
+- Chưa làm: chưa xem giao diện bằng mắt trong trình duyệt (chỉ kiểm qua HTTP); notebook mở Test Set ở mục 18.1, nên số test của nó (PR-AUC 0,490) không được đưa vào repo.
+
 ## 0000. Cập nhật 2026-11-26: hai notebook Kaggle (đọc trước)
 
 - Nhánh `stage-g/g12-kaggle-notebooks` (tách từ `stage-g/g11-ui`), commit trên máy, chưa push.

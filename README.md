@@ -70,6 +70,19 @@ Tổng kết: 7/7 kiểm tra đạt
 - Chỉ chạy một sản phẩm: `make demo PRODUCT=01` hoặc `make demo PRODUCT=02`. Thiếu PostgreSQL thì Product 01 bị bỏ qua kèm cách khắc phục. CI chạy `make demo` trên PostgreSQL thật ở mỗi pull request.
 - **Giải thích từng bước, file nào để mở, cách đọc kết quả: [hướng dẫn demo](docs/demo-guide.md).**
 
+### Giao diện web (`make app`)
+
+```bash
+make app            # mở http://127.0.0.1:8765/ ; PORT=... để đổi cổng, Ctrl+C để dừng
+```
+
+Ứng dụng web cục bộ cho cả hai sản phẩm ([ADR 0012](docs/decisions/0012-local-web-app.md)), chỉ dùng thư viện chuẩn của Python:
+
+- **Tổng quan:** trạng thái PostgreSQL, dataset và bộ chấm điểm; số liệu chính; luồng pipeline của hai sản phẩm.
+- **Product 01:** nút chạy từ đầu đến cuối (cùng 6 bước như `make demo`, bộ tuning), tiến độ từng bước và thông báo lỗi ngay trên trang; sau khi chạy, xem KPI theo giờ và sự cố detector báo so với sự cố cài sẵn.
+- **Product 02:** nút chạy (huấn luyện bộ chấm điểm nếu chưa có, chấm mẫu V3 không nhãn); tải CSV giao dịch của bạn lên để chấm; chọn **ngân sách duyệt** 0,5%, 1%, 2% hoặc 5% giao dịch mỗi ngày để xem giao dịch nào được chuyển duyệt; thẻ **"bắt được bao nhiêu, nhóm nào bị bỏ sót"** đo trên khối V3 của validation (thăm dò) cho toàn bộ và theo `ProductCD`. Ví dụ ở ngân sách 2%: recall 0,32 và precision 0,57; riêng nhóm W chiếm khoảng một nửa số vụ gian lận nhưng recall chỉ 0,08.
+- CSV tải lên có cột `isFraud` hoặc có dòng thuộc giai đoạn test thì bị từ chối kèm lý do, giống `make score`.
+
 ## Hệ thống
 
 <p align="center"><img src="docs/assets/diagrams/system-overview.svg" alt="Sơ đồ tổng thể: nền tảng dùng chung, hai sản phẩm và trạng thái từng bước" width="100%"></p>
@@ -186,6 +199,7 @@ make lint test
 | `make baseline-final` | Đánh giá test một lần, chỉ với config đã `frozen` (chỉ chủ dự án chạy) |
 | `make report` | Vẽ biểu đồ và bảng số cho lần chạy gần nhất (`RUN_DIR=...` để chọn lần khác) |
 | `make leakage` | Thí nghiệm rò rỉ dữ liệu (chỉ trên validation) |
+| `make app` | Giao diện web cục bộ: chạy từng sản phẩm từ trình duyệt, chấm CSV, chọn ngân sách duyệt (ADR 0012) |
 | `make dashboard` | Dashboard HTML cho cả hai sản phẩm, ghi vào `artifacts/dashboard/index.html` |
 | `make gbm` / `make gbm-final` | Gradient Boosting trên validation / đánh giá test một lần với config đã `frozen` (chỉ chủ dự án chạy) |
 | `make calibration` / `make policy` / `make stability` | Stage G (thăm dò, chỉ train + validation): hiệu chỉnh xác suất, so sánh chính sách, độ ổn định ([báo cáo Stage G](docs/architecture/stage-g-report.md)) |

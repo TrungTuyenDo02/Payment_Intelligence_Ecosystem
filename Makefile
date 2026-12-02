@@ -37,10 +37,10 @@ endif
 export PYTHONPATH := shared/dataset-management$(SEP)shared/synthetic-generator$(SEP)shared/dashboard$(SEP)projects/fraud-risk$(SEP)projects/payment-reliability
 
 
-.PHONY: help setup hooks lint test up down eda baseline baseline-final report leakage gbm gbm-final simulate db-init ingest kpi detect tune detect-plot detect-report dashboard calibration policy stability score-model score demo bundle verify-demo slides-figures slides weekly kaggle-bundle
+.PHONY: help setup hooks lint test up down eda baseline baseline-final report leakage gbm gbm-final simulate db-init ingest kpi detect tune detect-plot detect-report dashboard calibration policy stability score-model score demo app bundle verify-demo slides-figures slides weekly kaggle-bundle
 
 help:
-	@echo "Targets: setup hooks lint test up down eda baseline baseline-final report leakage gbm gbm-final simulate db-init ingest kpi detect tune detect-plot detect-report dashboard calibration policy stability score-model score demo bundle verify-demo"
+	@echo "Targets: setup hooks lint test up down eda baseline baseline-final report leakage gbm gbm-final simulate db-init ingest kpi detect tune detect-plot detect-report dashboard calibration policy stability score-model score demo app bundle verify-demo"
 
 setup:
 ifeq ($(UV),)
@@ -166,6 +166,11 @@ weekly:
 # IEEE-CIS dataset and uses development data only. PRODUCT=01 or PRODUCT=02 runs one of them.
 demo:
 	@$(RUN) python scripts/demo.py $(if $(PRODUCT),--product $(PRODUCT),)
+
+# Local web interface for both products, end to end (ADR 0012): http://127.0.0.1:8765/.
+# Same steps and guards as make demo; PORT=... to change the port. Ctrl+C stops it.
+app:
+	$(RUN) python -m dashboard.app $(if $(PORT),--port $(PORT),)
 
 # ADR 0010. verify-demo: fail with a clear message when the dashboard inputs are missing.
 verify-demo:
